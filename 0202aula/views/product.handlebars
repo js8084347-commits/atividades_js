@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div class="container">
+  <a href="/" class="back-button">← Voltar para os produtos</a>
+
+  <!-- CARD DO PRODUTO -->
+  <div class="product-card-detail">
+
+    <!-- INFORMAÇÕES (ESQUERDA) -->
+    <div class="product-info">
+      <h1>{{product.title}}</h1>
+
+      <p class="price big">R$ {{product.price}}</p>
+
+      <div class="details">
+        <p><strong>Autor:</strong> {{product.author}}</p>
+        <p><strong>Páginas:</strong> {{product.pages}}</p>
+        <p><strong>Compras:</strong> {{product.purchases}}</p>
+      </div>
+
+      <div class="box">
+        <h3>Descrição</h3>
+        <p>{{product.description}}</p>
+      </div>
+
+      <div class="box">
+        <h3>Comentários</h3>
+
+        {{#if product.comments.length}}
+          {{#each product.comments}}
+            <div class="comment">
+              <strong>{{this.user}}</strong>
+              <p>{{this.text}}</p>
+            </div>
+          {{/each}}
+        {{else}}
+          <p class="no-comments">Nenhum comentário ainda.</p>
+        {{/if}}
+      </div>
+    </div>
+
+    <!-- IMAGEM (DIREITA) -->
+    <div class="product-image-box">
+      <img 
+        src="{{product.image}}" 
+        alt="Capa do {{product.title}}" 
+        class="product-image-large"
+      >
+    </div>
+
+  </div>
+</div>
+
+
+
+</body>
+</html>
